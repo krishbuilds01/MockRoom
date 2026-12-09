@@ -10,8 +10,8 @@ const LINKS = [
 
 export default function TopNav({ active }: { active?: string }) {
   return (
-    <header className="border-b border-line bg-paper">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Logo />
         <nav className="hidden items-center gap-8 self-stretch sm:flex" aria-label="Main">
           {LINKS.map((l) => {

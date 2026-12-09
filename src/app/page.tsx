@@ -122,7 +122,7 @@ export default function Home() {
               <p className="text-sm leading-6 text-neutral-700">
                 Given an array of strings strs, group the anagrams together. You can return the answer in any order.
               </p>
-              <pre className="mt-4 overflow-x-auto rounded-lg bg-[#131315] p-4 font-mono text-[13px] leading-6 text-[#e8e8eb]">{PREVIEW_CODE}</pre>
+              <pre className="mt-4 overflow-x-auto rounded-md bg-[#131315] p-4 font-mono text-[13px] leading-6 text-[#e8e8eb]">{PREVIEW_CODE}</pre>
               <div className="mt-4 space-y-3 border-t border-line pt-4">
                 {PREVIEW_LINES.map((line) => (
                   <div key={line} className="flex gap-3">
@@ -175,15 +175,15 @@ export default function Home() {
 
         <section className="mt-16 border-t border-line pt-12" aria-label="Browse by format">
           <SectionHeading>Browse by format</SectionHeading>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-2 border-b border-line">
             {FORMAT_CARDS.map((f) => (
-              <Link key={f.key} href={`/problems?format=${f.key}`} className="card block p-5 transition-colors hover:border-line2">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-base font-medium text-neutral-900">{f.label}</span>
-                  <span className="tnum text-sm text-neutral-500">{countByFormat(f.key)} problems</span>
-                </div>
-                <p className="mt-2 text-sm leading-6 text-neutral-600">{f.line}</p>
-                <span className="mt-3 block text-sm font-medium text-accent">View problems</span>
+              <Link key={f.key} href={`/problems?format=${f.key}`} className="group grid gap-1 border-t border-line py-5 sm:grid-cols-[160px_1fr_auto] sm:items-baseline sm:gap-8">
+                <span className="text-base font-medium text-neutral-900">{f.label}</span>
+                <span className="text-sm leading-6 text-neutral-600">{f.line}</span>
+                <span className="tnum whitespace-nowrap text-sm text-neutral-500">
+                  {countByFormat(f.key)} problems
+                  <span className="ml-3 font-medium text-accent group-hover:underline">View</span>
+                </span>
               </Link>
             ))}
           </div>
@@ -201,8 +201,8 @@ export default function Home() {
               </div>
             </div>
           ) : analytics && latest ? (
-            <div className="card mt-6 p-5 sm:p-6">
-              <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="mt-6">
+              <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                 <div>
                   <dt className="text-[13px] text-neutral-600">Sessions</dt>
                   <dd className="tnum mt-1 text-xl font-medium text-neutral-900">{analytics.total}</dd>
@@ -292,9 +292,9 @@ export default function Home() {
               <h2 className="text-xl font-medium tracking-tight text-neutral-900">Session history</h2>
               <Link href="/progress" className="text-[13px] text-neutral-600 underline underline-offset-2 transition-colors hover:text-neutral-900">Progress page</Link>
             </div>
-            <div className="card mt-4 divide-y divide-line">
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {history.map((h) => (
-                <div key={h.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">
+                <div key={h.id} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 font-medium text-neutral-900">
                       <span>{sessionTitle(h)}</span>
