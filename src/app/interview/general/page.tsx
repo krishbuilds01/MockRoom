@@ -899,29 +899,28 @@ function GeneralRoom() {
   }
 
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col overflow-hidden px-4 py-5 sm:px-6">
+    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col overflow-hidden px-4 py-3 sm:px-6">
       <header className="shrink-0">
-        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <Link href="/" onClick={onBackHome} className="text-xs text-neutral-600 hover:text-neutral-800">Back to home</Link>
-            <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="text-[15px] font-medium">{resumeMode ? "Resume Interview" : "Live AI Interview"}</span>
-              <span className={`badge ${difficulty === "Easy" ? "badge-easy" : difficulty === "Hard" ? "badge-hard" : "badge-mid"}`}>{difficulty}</span>
-              {company.id !== "any" && <span className="badge badge-accent">{company.name}</span>}
-              {resumeMode && <span className="badge badge-accent">Resume interview</span>}
-              <span className="badge badge-accent">{PHASE_LABELS[phase]}</span>
-              {liveActive && (
-                <span className="badge badge-live">
-                  <span className="dot dot-pulse bg-accent" />
-                  Gemini Live
-                </span>
-              )}
-            </div>
-            <div className="tnum mt-1 text-xs text-neutral-500">
+            <span className="hidden h-4 w-px bg-line2 sm:block" aria-hidden="true" />
+            <span className="text-sm font-medium">{resumeMode ? "Resume Interview" : "Live AI Interview"}</span>
+            <span className={`badge ${difficulty === "Easy" ? "badge-easy" : difficulty === "Hard" ? "badge-hard" : "badge-mid"}`}>{difficulty}</span>
+            {company.id !== "any" && <span className="badge badge-accent">{company.name}</span>}
+            {resumeMode && <span className="badge badge-accent">Resume interview</span>}
+            <span className="badge badge-accent">{PHASE_LABELS[phase]}</span>
+            {liveActive && (
+              <span className="badge badge-live">
+                <span className="dot dot-pulse bg-accent" />
+                Gemini Live
+              </span>
+            )}
+            <span className="tnum text-xs text-neutral-500">
               {`${statusLine} · ${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")} of about ${Math.round(targetSec / 60)} min target${engineLabel ? ` · AI: ${engineLabel}` : ""}${voiceLabel ? ` · Voice: ${voiceLabel}` : ""}`}
-            </div>
+            </span>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => { const next = !muted; setMuted(next); live.setMuted(next); if (next) speaker.stop(); }} aria-label="Toggle AI voice" className="btn btn-ghost btn-sm">{muted ? "Unmute AI voice" : "Mute AI voice"}</button>
             {liveActive ? (
               <button type="button" onClick={endLive} className="btn btn-ghost btn-sm">End live and use standard mode</button>
@@ -933,29 +932,19 @@ function GeneralRoom() {
             <button type="button" onClick={() => setEndOpen(true)} className="btn btn-ghost btn-sm">End interview</button>
           </div>
         </div>
-        <div className="mt-2.5" aria-label="Interview progress">
-          <div className="hidden max-w-md gap-1 sm:flex">
+        <div className="mt-2 flex items-center gap-3" aria-label="Interview progress">
+          <div className="flex min-w-0 flex-1 gap-1 sm:max-w-md">
             {PHASE_STEPS.map((s, i) => (
-              <div key={s} className="min-w-0 flex-1">
-                <div className={`h-1 rounded-full ${i < phaseIdx ? "bg-accent/60" : i === phaseIdx ? "bg-accent" : "bg-line"}`} />
-                <div className={`mt-1 truncate text-xs ${i === phaseIdx ? "font-semibold text-neutral-900" : "text-neutral-600"}`}>{s}</div>
-              </div>
+              <div key={s} title={s} className={`h-1 min-w-0 flex-1 rounded-full ${i < phaseIdx ? "bg-accent/60" : i === phaseIdx ? "bg-accent" : "bg-line"}`} />
             ))}
           </div>
-          <div className="flex items-center gap-2.5 sm:hidden">
-            <div className="flex gap-1">
-              {PHASE_STEPS.map((s, i) => (
-                <span key={s} className={`h-1.5 w-4 rounded-full ${i < phaseIdx ? "bg-accent/60" : i === phaseIdx ? "bg-accent" : "bg-line"}`} />
-              ))}
-            </div>
-            <span className="text-xs text-neutral-600">
-              Step {phaseIdx + 1} of {PHASE_STEPS.length} · <span className="font-semibold text-neutral-900">{PHASE_STEPS[phaseIdx]}</span>
-            </span>
-          </div>
+          <span className="shrink-0 text-xs text-neutral-600">
+            Step {phaseIdx + 1} of {PHASE_STEPS.length} · <span className="font-semibold text-neutral-900">{PHASE_STEPS[phaseIdx]}</span>
+          </span>
         </div>
       </header>
 
-      <div className="mt-5 grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-4 overflow-hidden lg:grid-cols-[320px_1fr] lg:grid-rows-1">
+      <div className="mt-3 grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-4 overflow-hidden lg:grid-cols-[320px_1fr] lg:grid-rows-1">
         <div className="card max-h-[32vh] overflow-y-auto p-5 lg:h-full lg:max-h-none lg:min-h-0">
           {canRecord && (
             <div className="flex items-center justify-between gap-3">
