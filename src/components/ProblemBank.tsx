@@ -218,11 +218,11 @@ export default function ProblemBank({
         <table className="w-full border-collapse text-sm sm:min-w-[640px]">
           <thead>
             <tr className="border-b border-line text-left">
-              <th scope="col" className="bg-panel px-4 py-3 text-xs font-medium text-neutral-500">Problem</th>
-              <th scope="col" className="hidden bg-panel px-4 py-3 text-xs font-medium text-neutral-500 sm:table-cell">Company</th>
-              <th scope="col" className="hidden bg-panel px-4 py-3 text-xs font-medium text-neutral-500 lg:table-cell">Stage</th>
-              <th scope="col" className="hidden bg-panel px-4 py-3 text-xs font-medium text-neutral-500 md:table-cell">Topics</th>
-              <th scope="col" className="bg-panel px-4 py-3 text-right text-xs font-medium text-neutral-500"><span className="sr-only">Action</span></th>
+              <th scope="col" className="bg-panel px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500">Problem</th>
+              <th scope="col" className="hidden bg-panel px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500 sm:table-cell">Company</th>
+              <th scope="col" className="hidden bg-panel px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500 lg:table-cell">Stage</th>
+              <th scope="col" className="hidden bg-panel px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500 md:table-cell">Topics</th>
+              <th scope="col" className="bg-panel px-4 py-3 text-right text-[11px] font-medium uppercase tracking-[0.06em] text-neutral-500"><span className="sr-only">Action</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">

@@ -97,7 +97,7 @@ export default function CompanySelect({
           ref={listRef}
           role="listbox"
           aria-label="Company"
-          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-[10px] border border-line bg-panel p-1"
+          className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-lg border border-line bg-panel p-1"
         >
           {companies.map((c, i) => (
             <li

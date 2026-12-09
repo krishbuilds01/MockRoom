@@ -11,7 +11,7 @@ function safeCallback(raw: string | undefined): string {
 
 function SignInCard({ target }: { target: string }) {
   return (
-    <div className="w-full max-w-sm rounded-[10px] border border-line bg-panel p-8 text-center">
+    <div className="w-full max-w-sm rounded-lg border border-line bg-panel p-8 text-center">
       <div className="flex justify-center">
         <Logo />
       </div>
