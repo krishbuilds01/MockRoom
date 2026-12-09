@@ -13,7 +13,7 @@ export default function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label="Mock Room home">
       <LogoMark />
-      <span className="text-[17px] font-medium tracking-tight text-neutral-900">Mock Room</span>
+      <span className="whitespace-nowrap text-[17px] font-medium tracking-tight text-neutral-900">Mock Room</span>
     </Link>
   );
 }

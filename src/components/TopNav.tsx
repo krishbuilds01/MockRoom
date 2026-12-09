@@ -30,7 +30,9 @@ export default function TopNav({ active }: { active?: string }) {
           })}
         </nav>
         <span className="flex items-center gap-3">
-          <AuthButton />
+          <span className="hidden sm:block">
+            <AuthButton />
+          </span>
           <Link href="/setup" className="btn btn-primary btn-sm">
             Start interview
           </Link>
