@@ -1343,7 +1343,7 @@ function TechnicalRoom() {
           </div>
         )}
 
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-panel">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-line bg-panel2 px-4 py-2.5">
             <div className="flex gap-2" role="group" aria-label="Language">
               {LANGS.map((l) => (
@@ -1364,7 +1364,7 @@ function TechnicalRoom() {
           </div>
           <div ref={editorSplitRef} className="flex min-h-0 flex-1 flex-col">
           <div className={isLg ? "min-h-0 shrink-0 p-3 pb-1.5" : "min-h-0 flex-1 p-3"} style={isLg ? { height: `${layout.editor}%` } : undefined}>
-            <div className="relative h-full min-h-0 overflow-hidden rounded-[10px] border border-line bg-[#1b1b1d]">
+            <div className="relative h-full min-h-0 overflow-hidden rounded-lg border border-line bg-[#1b1b1d]">
               {editorFailed ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
                   <p className="text-sm font-medium text-white">The code editor could not load</p>

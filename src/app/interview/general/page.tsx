@@ -1076,12 +1076,12 @@ function GeneralRoom() {
               )}
               {liveActive ? (
                 liveGated ? (
-                  <span className="flex items-center gap-1.5 rounded-[10px] border border-line bg-panel2 px-4 text-sm text-neutral-600" role="status">
+                  <span className="flex items-center gap-1.5 rounded-lg border border-line bg-panel2 px-4 text-sm text-neutral-600" role="status">
                     <span className="dot bg-neutral-400" />
                     Mic paused while {interviewer.name} speaks
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1.5 rounded-[10px] border border-line2 bg-accent-soft px-4 text-sm text-accent" role="status">
+                  <span className="flex items-center gap-1.5 rounded-lg border border-line2 bg-accent-soft px-4 text-sm text-accent" role="status">
                     <span className="dot dot-pulse bg-accent" />
                     Live mic on
                   </span>

@@ -59,7 +59,7 @@ export default function Camera({
   }, [audio, attempt]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-panel2">
+    <div className="overflow-hidden rounded-lg border border-line bg-panel2">
       <video ref={ref} autoPlay playsInline muted className={`${on ? "" : "hidden"} ${small ? "h-36" : "h-52"} w-full -scale-x-100 bg-black object-cover`} />
       {!on && (
         <div className={`flex flex-col items-center justify-center gap-2 bg-panel2 p-4 text-center ${small ? "h-36" : "h-52"}`}>

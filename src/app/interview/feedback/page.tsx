@@ -257,7 +257,7 @@ export default function FeedbackPage() {
         {`${rec.type === "technical" ? rec.problemTitle || "Technical interview" : "Live AI Interview"} · ${new Date(rec.date).toLocaleString()}${rec.interviewerName ? ` · Interviewer: ${rec.interviewerName}` : ""}`}
       </p>
       {rec.incomplete && (
-        <p className="mt-3 rounded-[10px] border border-line bg-panel2 px-3 py-2 text-xs leading-5 text-neutral-700" role="note">
+        <p className="mt-3 rounded-lg border border-line bg-panel2 px-3 py-2 text-xs leading-5 text-neutral-700" role="note">
           This session was left before it finished, so it was saved as incomplete. Scores reflect only what actually happened in the room.
         </p>
       )}
@@ -481,7 +481,7 @@ export default function FeedbackPage() {
             {rec.code && (
               <section className="py-4">
                 <h2 className="text-sm font-semibold">Your final code</h2>
-                <pre className="mt-2 max-h-96 overflow-auto rounded-[10px] border border-line bg-panel2 p-3 font-mono text-xs leading-5">{rec.code}</pre>
+                <pre className="mt-2 max-h-96 overflow-auto rounded-lg border border-line bg-panel2 p-3 font-mono text-xs leading-5">{rec.code}</pre>
               </section>
             )}
 
