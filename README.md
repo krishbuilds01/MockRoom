@@ -10,7 +10,7 @@ Live: https://beta-mockroom.vercel.app
 
 ![MockRoom home page](docs/screenshot.png)
 
-You practice with two AI interviewers, Maya and Rohan. They ask questions, push back when your answer is thin, watch your code while you write it, and score you honestly at the end.
+You practice with Maya, your AI interviewer. They ask questions, push back when your answer is thin, watch your code while you write it, and score you honestly at the end.
 
 ## What you can do
 

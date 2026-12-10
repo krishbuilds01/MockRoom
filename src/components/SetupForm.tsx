@@ -46,7 +46,7 @@ export default function SetupForm() {
   const [difficulty, setDifficulty] = useState("Mid");
   const [companyId, setCompanyId] = useState("any");
   const [topic, setTopic] = useState("HashMap");
-  const [interviewerId, setInterviewerId] = useState("maya");
+  const interviewerId = "maya";
   const [resumeText, setResumeText] = useState("");
   const [resumeSaved, setResumeSaved] = useState(false);
   const [resumeBusy, setResumeBusy] = useState(false);
@@ -164,26 +164,6 @@ export default function SetupForm() {
               >
                 <span className="block text-[15px] font-medium text-neutral-900">{f.label}</span>
                 <span className="mt-1.5 block text-[13px] leading-5 text-neutral-600">{f.desc}</span>
-              </button>
-            ))}
-          </div>
-        </Section>
-
-        <Section title="Interviewer" hint="Both push back on weak answers">
-          <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Interviewer">
-            {INTERVIEWERS.map((p) => (
-              <button
-                type="button"
-                key={p.id}
-                onClick={() => setInterviewerId(p.id)}
-                aria-pressed={interviewerId === p.id}
-                className={`${focusCls} flex w-full items-center gap-3.5 rounded-lg border p-4 text-left ${interviewerId === p.id ? selCls : unselCls}`}
-              >
-                <span className="avatar h-11 w-11 text-base" aria-hidden="true">{p.name.charAt(0)}</span>
-                <span>
-                  <span className="block text-[15px] font-medium text-neutral-900">{p.name}</span>
-                  <span className="mt-0.5 block text-xs text-neutral-500">{p.gender} interviewer</span>
-                </span>
               </button>
             ))}
           </div>

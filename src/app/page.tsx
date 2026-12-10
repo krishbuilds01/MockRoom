@@ -86,7 +86,7 @@ export default function Home() {
   const companyCount = bankCompanies().length;
 
   const firstSteps = [
-    "Head to the setup page, choose a mode, an interviewer and a difficulty, then start. Just open it and practice.",
+    "Head to the setup page, choose a mode and a difficulty, then start. Just open it and practice.",
     "Voice room: an introduction, 5 questions with a follow-up on each, then your questions for the interviewer. Coding room: your approach is judged before you write code, and the interviewer watches the editor while you work.",
     "Every session ends with scores out of 10 on problem solving, coding, communication and complexity analysis, your weak areas, and the next problems to do.",
   ];
@@ -101,7 +101,7 @@ export default function Home() {
               Practice the interview before it counts
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-neutral-600">
-              Mock Room runs live voice and coding interviews with Maya or Rohan, using real questions from the companies
+              Mock Room runs live voice and coding interviews with Maya, using real questions from the companies
               you are targeting. Every session is scored out of 10, with feedback that names what to fix.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">

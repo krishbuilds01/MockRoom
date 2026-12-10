@@ -16,7 +16,7 @@ export default function SystemDesignPage() {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">
             Rooms open soon. The questions below are the real set they will use: {countByFormat("system-design")} design problems
             with the companies that ask them. When a room opens, you pin down requirements and scale first, then design out loud
-            while Maya or Rohan pushes on storage, hot keys and failure cases, scored on the same four axes as the other rooms.
+            while Maya pushes on storage, hot keys and failure cases, scored on the same four axes as the other rooms.
           </p>
         </header>
         <div className="mt-2">

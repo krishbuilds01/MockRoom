@@ -9,7 +9,7 @@ export default function SetupPage() {
         <header className="pt-12">
           <h1 className="text-4xl font-medium leading-tight tracking-tight text-neutral-900 sm:text-[40px]">Set up your interview</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-neutral-600">
-            Pick a mode, an interviewer and a difficulty, then start. Just open it and practice.
+            Pick a mode and a difficulty, then start. Just open it and practice.
           </p>
         </header>
         <div className="mt-10">
