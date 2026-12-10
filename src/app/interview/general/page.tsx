@@ -899,7 +899,7 @@ function GeneralRoom() {
   }
 
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col overflow-hidden px-4 py-3 sm:px-6">
+    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col overflow-hidden px-4 py-2 sm:px-6">
       <header className="shrink-0">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
@@ -921,30 +921,25 @@ function GeneralRoom() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => { const next = !muted; setMuted(next); live.setMuted(next); if (next) speaker.stop(); }} aria-label="Toggle AI voice" className="btn btn-ghost btn-sm">{muted ? "Unmute AI voice" : "Mute AI voice"}</button>
+            <button type="button" onClick={() => { const next = !muted; setMuted(next); live.setMuted(next); if (next) speaker.stop(); }} aria-label="Toggle AI voice" className="btn btn-ghost btn-xs">{muted ? "Unmute AI voice" : "Mute AI voice"}</button>
             {liveActive ? (
-              <button type="button" onClick={endLive} className="btn btn-ghost btn-sm">End live and use standard mode</button>
+              <button type="button" onClick={endLive} className="btn btn-ghost btn-xs">End live and use standard mode</button>
             ) : (
-              <button type="button" onClick={startLive} disabled={live.status === "connecting"} className="btn btn-ghost btn-sm" title="The Live model leads the conversation itself. Experimental.">
+              <button type="button" onClick={startLive} disabled={live.status === "connecting"} className="btn btn-ghost btn-xs" title="The Live model leads the conversation itself. Experimental.">
                 {live.status === "connecting" ? "Connecting live..." : "Live conversation (experimental)"}
               </button>
             )}
-            <button type="button" onClick={() => setEndOpen(true)} className="btn btn-ghost btn-sm">End interview</button>
+            <button type="button" onClick={() => setEndOpen(true)} className="btn btn-ghost btn-xs">End interview</button>
           </div>
         </div>
-        <div className="mt-2 flex items-center gap-3" aria-label="Interview progress">
-          <div className="flex min-w-0 flex-1 gap-1 sm:max-w-md">
-            {PHASE_STEPS.map((s, i) => (
-              <div key={s} title={s} className={`h-1 min-w-0 flex-1 rounded-full ${i < phaseIdx ? "bg-accent/60" : i === phaseIdx ? "bg-accent" : "bg-line"}`} />
-            ))}
-          </div>
-          <span className="shrink-0 text-xs text-neutral-600">
-            Step {phaseIdx + 1} of {PHASE_STEPS.length} · <span className="font-semibold text-neutral-900">{PHASE_STEPS[phaseIdx]}</span>
-          </span>
+        <div className="mt-1.5 flex gap-1 sm:max-w-md" aria-label="Interview progress">
+          {PHASE_STEPS.map((s, i) => (
+            <div key={s} title={`${s} (step ${i + 1} of ${PHASE_STEPS.length})`} className={`h-1 min-w-0 flex-1 rounded-full ${i < phaseIdx ? "bg-accent/60" : i === phaseIdx ? "bg-accent" : "bg-line"}`} />
+          ))}
         </div>
       </header>
 
-      <div className="mt-3 grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-4 overflow-hidden lg:grid-cols-[320px_1fr] lg:grid-rows-1">
+      <div className="mt-2 grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-4 overflow-hidden lg:grid-cols-[320px_1fr] lg:grid-rows-1">
         <div className="card max-h-[32vh] overflow-y-auto p-5 lg:h-full lg:max-h-none lg:min-h-0">
           {canRecord && (
             <div className="flex items-center justify-between gap-3">

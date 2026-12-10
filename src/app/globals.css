@@ -170,6 +170,12 @@ body {
   font-size: 0.8125rem;
   border-radius: 8px;
 }
+.btn-xs {
+  min-height: 2rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 7px;
+}
 
 .input {
   width: 100%;
