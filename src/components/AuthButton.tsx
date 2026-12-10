@@ -34,6 +34,9 @@ export default function AuthButton() {
           )}
           <span className="max-w-32 truncate text-sm text-neutral-700">{session.user.name ?? session.user.email}</span>
         </span>
+        <a href="/settings" className="btn btn-ghost btn-sm hidden sm:inline-flex">
+          API keys
+        </a>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => void signOut()}>
           Sign out
         </button>

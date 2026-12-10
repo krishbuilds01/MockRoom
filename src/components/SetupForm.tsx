@@ -251,6 +251,13 @@ export default function SetupForm() {
               ? "Your resume stays in this browser, stored only on this device. It is sent once, only to build your questions."
               : "Works best in Chrome. Allow camera and mic when asked."}
           </p>
+          <p className="mt-2 text-[13px] leading-5 text-neutral-500">
+            Signed in?{" "}
+            <a href="/settings" className="font-medium text-accent underline-offset-2 hover:underline">
+              Add your own free API key
+            </a>{" "}
+            for the smartest interviewer.
+          </p>
         </div>
       </aside>
     </div>
