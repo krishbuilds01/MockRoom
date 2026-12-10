@@ -2,7 +2,7 @@ import { sanitizeAiText } from "./sanitize";
 
 export interface InterviewApiResponse {
   reply: string;
-  engine: "gemini" | "local";
+  engine: "gemini" | "openrouter" | "local";
   llmAvailable: boolean;
 }
 

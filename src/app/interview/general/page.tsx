@@ -113,7 +113,7 @@ function GeneralRoom() {
   const [qIndex, setQIndex] = useState(0);
   const [stage, setStage] = useState(0);
   const [muted, setMuted] = useState(false);
-  const [engine, setEngine] = useState<"gemini" | "local" | null>(null);
+  const [engine, setEngine] = useState<"gemini" | "openrouter" | "local" | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [liveOn, setLiveOn] = useState(false);
   const [sessionId, setSessionId] = useState(() => String(Date.now()));
@@ -871,8 +871,10 @@ function GeneralRoom() {
     ? "Gemini Live"
     : engine === "gemini"
       ? "Gemini"
-      : engine === "local"
-        ? "local mode"
+      : engine === "openrouter"
+        ? "OpenRouter"
+        : engine === "local"
+          ? "local mode"
         : speakingNow || waiting
           ? null
           : transcript.length === 0

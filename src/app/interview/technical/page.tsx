@@ -127,7 +127,7 @@ function TechnicalRoom() {
   const [lastKind, setLastKind] = useState<"run" | "submit" | null>(null);
   const [runError, setRunError] = useState("");
   const [showAi, setShowAi] = useState(true);
-  const [engine, setEngine] = useState<"gemini" | "local" | null>(null);
+  const [engine, setEngine] = useState<"gemini" | "openrouter" | "local" | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [resumed, setResumed] = useState(false);
   const [isLg, setIsLg] = useState(false);
@@ -1220,7 +1220,7 @@ function TechnicalRoom() {
             ? "connecting"
             : null;
   const engineLabel: string | null =
-    engine === "gemini" ? "Gemini" : engine === "local" ? "local mode" : transcript.length === 0 ? "connecting" : null;
+    engine === "gemini" ? "Gemini" : engine === "openrouter" ? "OpenRouter" : engine === "local" ? "local mode" : transcript.length === 0 ? "connecting" : null;
   const fallbackNotice =
     problem.difficulty !== difficulty || problem.topic !== topic
       ? `No ${difficulty} problem for ${topic} is ready yet, so your problem is ${problem.title}, ${aOrAn(problem.difficulty)} ${problem.difficulty} ${problem.topic} problem. It is set and scored at that level.`

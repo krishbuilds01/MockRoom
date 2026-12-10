@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
+import { getUserKey } from "@/lib/userKeys";
 import { getInterviewer } from "@/lib/interviewers";
 
 export const maxDuration = 30;
@@ -61,7 +63,8 @@ async function mintToken(
 }
 
 export async function POST(req: Request) {
-  const key = process.env.GEMINI_API_KEY;
+  const session = await auth();
+  const key = (await getUserKey(session?.user?.id, "gemini")) || process.env.GEMINI_API_KEY;
   if (!key) {
     return NextResponse.json(
       { fallback: true, reason: "no-key" },

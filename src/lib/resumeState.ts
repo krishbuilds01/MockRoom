@@ -26,7 +26,7 @@ export interface GeneralResumeState {
   };
   intro: string;
   qa: { question: string; answer?: string; target?: string }[];
-  engine: "gemini" | "local" | null;
+  engine: "gemini" | "openrouter" | "local" | null;
 }
 
 export interface TechnicalResumeState {
@@ -62,7 +62,7 @@ export interface TechnicalResumeState {
   lastKind: "run" | "submit" | null;
   pendingQ: boolean;
   askedQuestions: string[];
-  engine: "gemini" | "local" | null;
+  engine: "gemini" | "openrouter" | "local" | null;
 }
 
 type AnyResumeState = GeneralResumeState | TechnicalResumeState;

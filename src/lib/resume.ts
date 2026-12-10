@@ -241,7 +241,7 @@ export function buildResumeQuestionsLocal(text: string): ResumeQuestion[] {
   return out.slice(0, 8);
 }
 
-export async function postResumeQuestions(text: string, interviewerId?: string): Promise<{ questions: ResumeQuestion[]; engine: "gemini" | "local" } | null> {
+export async function postResumeQuestions(text: string, interviewerId?: string): Promise<{ questions: ResumeQuestion[]; engine: "gemini" | "openrouter" | "local" } | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 35000);
   try {
@@ -259,7 +259,7 @@ export async function postResumeQuestions(text: string, interviewerId?: string):
       .map((q) => ({ question: q.question, target: typeof q.target === "string" ? q.target : "Resume" }))
       .slice(0, 8);
     if (questions.length < 3) return null;
-    return { questions, engine: data.engine === "gemini" ? "gemini" : "local" };
+    return { questions, engine: data.engine === "gemini" || data.engine === "openrouter" ? data.engine : "local" };
   } catch {
     return null;
   } finally {

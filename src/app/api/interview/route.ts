@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { askGemini, geminiAvailable } from "@/lib/gemini";
+import { askGemini, askOpenRouter } from "@/lib/gemini";
+import { auth } from "@/auth";
+import { resolveGeminiKey, resolveOpenRouterKey } from "@/lib/userKeys";
 import {
   analyzeApproach,
   answerCandidateQuestion,
@@ -280,27 +282,37 @@ export async function POST(req: NextRequest) {
     "rewrite",
   ];
   const mode: Mode = modes.includes(body.mode as Mode) ? (body.mode as Mode) : "general";
-  const llmAvailable = geminiAvailable();
+  const session = await auth();
+  const userId = session?.user?.id;
+  const geminiKey = await resolveGeminiKey(userId);
+  const openRouterKey = geminiKey ? null : await resolveOpenRouterKey(userId);
+  const llmAvailable = !!(geminiKey || openRouterKey);
+  const llmEngine = geminiKey ? "gemini" : "openrouter";
+  const askLlm = async (prompt: string): Promise<string | null> => {
+    if (geminiKey) return askGemini(prompt, geminiKey);
+    if (openRouterKey) return askOpenRouter(prompt, openRouterKey);
+    return null;
+  };
 
   if (mode === "rewrite") {
     const pairs = parsePairs(body);
     if (!pairs.length) {
       return NextResponse.json({ reply: "", rewrites: [], engine: llmAvailable ? "gemini" : "local", llmAvailable });
     }
-    const ai = llmAvailable ? parseRewrites(await askGemini(rewritePrompt(pairs)), pairs) : pairs.map(() => null);
+    const ai = llmAvailable ? parseRewrites(await askLlm(rewritePrompt(pairs)), pairs) : pairs.map(() => null);
     const rewrites = pairs.map((p, i) => {
       const fromAi = ai[i];
       if (fromAi && fromAi.toLowerCase() !== p.answer.toLowerCase()) return fromAi;
       const local = templateStronger(p.answer);
       return local && local.toLowerCase() !== p.answer.toLowerCase() ? local : "";
     });
-    return NextResponse.json({ reply: "", rewrites, engine: ai.some(Boolean) ? "gemini" : "local", llmAvailable });
+    return NextResponse.json({ reply: "", rewrites, engine: ai.some(Boolean) ? llmEngine : "local", llmAvailable });
   }
 
   if (llmAvailable) {
-    const geminiReply = await askGemini(buildPrompt(mode, body));
+    const geminiReply = await askLlm(buildPrompt(mode, body));
     if (geminiReply !== null && (mode === "codewatch" || geminiReply.trim().length > 0)) {
-      return NextResponse.json({ reply: geminiReply.trim(), engine: "gemini", llmAvailable });
+      return NextResponse.json({ reply: geminiReply.trim(), engine: llmEngine, llmAvailable });
     }
   }
   return NextResponse.json({ reply: localReply(mode, body), engine: "local", llmAvailable });

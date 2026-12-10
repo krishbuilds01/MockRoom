@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { geminiAvailable } from "@/lib/gemini";
+import { auth } from "@/auth";
+import { getUserKey } from "@/lib/userKeys";
 
 export const maxDuration = 30;
 
@@ -176,9 +177,9 @@ function geminiResponse(wav: Buffer) {
   });
 }
 
-async function tryGemini(text: string, geminiVoice: string): Promise<{ wav: Buffer | null; status: number | null }> {
-  const key = process.env.GEMINI_TTS_KEY || process.env.GEMINI_API_KEY;
-  if (!key && !geminiAvailable()) return { wav: null, status: null };
+async function tryGemini(text: string, geminiVoice: string, userKey?: string | null): Promise<{ wav: Buffer | null; status: number | null }> {
+  const key = userKey || process.env.GEMINI_TTS_KEY || process.env.GEMINI_API_KEY;
+  if (!key) return { wav: null, status: null };
   let lastStatus: number | null = null;
   for (let i = 0; i < TTS_MODELS.length; i++) {
     const result = await tryModel(TTS_MODELS[i], key as string, text, geminiVoice);
@@ -195,9 +196,11 @@ export async function POST(req: NextRequest) {
   const requestedVoice = typeof body?.voice === "string" ? body.voice : "";
   const voices = resolveVoices(requestedVoice);
   const pinnedEngine = body?.engine === "edge" || body?.engine === "gemini" ? body.engine : null;
+  const session = await auth();
+  const userGeminiKey = await getUserKey(session?.user?.id, "gemini");
 
   if (pinnedEngine === "gemini") {
-    const result = await tryGemini(text, voices.gemini);
+    const result = await tryGemini(text, voices.gemini, userGeminiKey);
     if (result.wav) return geminiResponse(result.wav);
     return fallback(result.status ? `gemini-failed-${result.status}` : "gemini-failed");
   }
@@ -206,7 +209,7 @@ export async function POST(req: NextRequest) {
   if (mp3) return edgeResponse(mp3);
   if (pinnedEngine === "edge") return fallback("edge-failed");
 
-  const result = await tryGemini(text, voices.gemini);
+  const result = await tryGemini(text, voices.gemini, userGeminiKey);
   if (result.wav) return geminiResponse(result.wav);
   return fallback(result.status ? `tts-failed-${result.status}` : "tts-failed");
 }

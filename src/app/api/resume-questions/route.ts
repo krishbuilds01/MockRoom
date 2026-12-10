@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { askGemini, geminiAvailable } from "@/lib/gemini";
+import { askGemini, askOpenRouter } from "@/lib/gemini";
+import { auth } from "@/auth";
+import { resolveGeminiKey, resolveOpenRouterKey } from "@/lib/userKeys";
 import { buildResumeQuestionsLocal, type ResumeQuestion } from "@/lib/resume";
 import { getInterviewer } from "@/lib/interviewers";
 
@@ -45,11 +47,17 @@ export async function POST(req: NextRequest) {
   if (text.trim().length < 100) {
     return NextResponse.json({ error: "Paste at least a few lines of your resume so there is something real to ask about." }, { status: 400 });
   }
-  if (geminiAvailable()) {
-    const reply = await askGemini(buildPrompt(text, getInterviewer(body.interviewer).name));
+  const session = await auth();
+  const userId = session?.user?.id;
+  const geminiKey = await resolveGeminiKey(userId);
+  const openRouterKey = geminiKey ? null : await resolveOpenRouterKey(userId);
+  if (geminiKey || openRouterKey) {
+    const reply = geminiKey
+      ? await askGemini(buildPrompt(text, getInterviewer(body.interviewer).name), geminiKey)
+      : await askOpenRouter(buildPrompt(text, getInterviewer(body.interviewer).name), openRouterKey as string);
     if (reply) {
       const questions = parseQuestions(reply);
-      if (questions) return NextResponse.json({ questions, engine: "gemini" });
+      if (questions) return NextResponse.json({ questions, engine: geminiKey ? "gemini" : "openrouter" });
     }
   }
   return NextResponse.json({ questions: buildResumeQuestionsLocal(text), engine: "local" });
